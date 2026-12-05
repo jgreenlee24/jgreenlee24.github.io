@@ -585,3 +585,14 @@ h1, h2, h3 { text-wrap: balance; }
   .project .project-grid { grid-template-columns: 1fr; }
   .project-frame { justify-self: start; }
 }
+
+.hero .intro-card p + p { margin-top: 0.85rem; }
+.experience-list { list-style: none; padding: 0; margin: 1.75rem 0 0; max-width: 65ch; }
+.experience-list li { padding-block: 0.85rem; border-top: 1px solid #e0d1b7; }
+.experience-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.85rem; }
+.experience-heading h3 { font-family: var(--display); font-size: 1.25rem; }
+.experience-heading span { font-size: 0.9rem; }
+.experience-list .experience-focus { font-size: 0.95rem; font-weight: 650; }
+.experience-list .experience-focus + p { margin-top: 0.28rem; }
+.projects-intro { border-top: 1px solid #e0d1b7; }
+.projects-intro .hero-mission { display: inline-block; width: fit-content; font-weight: 650; }
