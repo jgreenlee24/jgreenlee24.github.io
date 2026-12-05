@@ -2,12 +2,6 @@ export const profile = {
   name: 'Justin Greenlee',
   role: 'Senior full stack developer in Dallas',
   heading: 'Hi, I’m Justin.',
-  intro: [
-    'I’m a senior full stack developer in Dallas with 10+ years in software engineering. My specialty is frontend architecture, but I work across APIs, data pipelines, and production systems.',
-    'Over seven years with the same company, I’ve led cross-platform launches, modernized frontend build and test tooling, and helped shape engineering standards through design reviews and design system work. I started a recurring operational review where we trace recurring errors, tune the monitors that catch them, and standardize how we report on-call findings and follow through on fixes.',
-    'I also build and share AI-assisted workflows for code review and technical discovery. I use them to trace dependencies, surface risks earlier, and automate repetitive checks while keeping architecture decisions and final reviews in engineers’ hands.',
-  ],
-  mission: 'I’m here to invite people back into the joy of creating.',
   about: [
     'I run two homebrew D&D campaigns. I like making places that feel real enough for my friends to get curious about, then finding out which little detail they latch onto. Sometimes it’s the thing I made up ten seconds ago.',
     'I also play guitar and piano, and I spend a lot of time outside with Lala. She doubles back on hikes to make sure I’m keeping up. Usually I’m not.',
@@ -23,11 +17,12 @@ export const projects = [
     theme: 'scatterbrain',
     name: 'Scatterbrain Labs',
     tagline: '…giving half-formed ideas room to grow.',
-    summary: 'An independent studio and public lab for producing small experiments in software, games, and design.',
+    summary: 'An independent creative technology studio and public lab for software, games, and design.',
+    emphasis: 'I share how things are made, not just how they turn out.',
     status: 'In development',
     details: [
-      'I’ve spent years building software for other people. I wanted a place to follow my own curiosity and rediscover the joy of making things. I want to share the experiments as they take shape, messy middle included: what I tried, what surprised me, and what someone else might want to try for themselves.',
-      'The studio helps make that possible. I work with small businesses and creators to turn something they care about into a website, app, or prototype.',
+      'I started Scatterbrain Labs to tell the stories behind the things we make: the first sketch, the drafts that didn’t work, and the decisions that changed where a project was going. It’s also where I’m learning to draw and take photographs, and sharing what I learn along the way.',
+      'Through the studio, I build websites, apps, and prototypes with small businesses and creators. A finished site can show what someone makes; it can also give them a place to tell the story of how they made it.',
     ],
   },
   {

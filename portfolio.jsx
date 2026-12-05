@@ -6,21 +6,21 @@ import portrait from './justin-greenlee.webp'
 import landscapes from './create-landscapes-dfw.webp'
 import './style.css'
 
-function Sidebar() {
+function Sidebar({ isAbout }) {
+  const home = isAbout ? './index.html' : ''
   return (
     <aside className="sidebar" aria-label="About this site">
       <div className="sidebar-inner">
-        <a href="#top" className="identity">
+        <a href={home + "#top"} className="identity">
           <img className="portrait" src={portrait} width="780" height="960" alt="" />
           <span className="identity-name">{profile.name}</span>
           <span className="identity-role">{profile.role}</span>
         </a>
         <nav aria-label="Portfolio">
-          <a href="#experience">Experience</a>
-          <a href="#work">Projects</a>
-          <a href="#about">About</a>
-          <a href="#lab-notes">Lab Notes <span>Coming soon</span></a>
-          <a href="#contact">Contact</a>
+          <a href={home + '#work'}>Projects</a>
+          <a href="./about.html" aria-current={isAbout ? 'page' : undefined}>About</a>
+          <a href={home + '#lab-notes'}>Lab Notes <span>Coming soon</span></a>
+          <a href={home + '#contact'}>Contact</a>
         </nav>
       </div>
     </aside>
@@ -79,7 +79,7 @@ function Project({ project }) {
         <div className="project-grid">
           <div className="project-copy">
             <h3 id={`${project.id}-title`}>{project.name}</h3>
-            <p>{project.summary}</p>
+            <p>{project.summary}{project.emphasis && <> <strong>{project.emphasis}</strong></>}</p>
             <span className={`status ${project.status === 'Live' ? 'status--live' : ''}`}>{project.status}</span>
           </div>
           <div className="project-frame"><ProjectArtwork theme={project.theme} /></div>
@@ -145,27 +145,23 @@ function SkillList() {
   )
 }
 
-function App() {
+function Home() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <Sidebar />
-      <main id="main" tabIndex="-1">
         <section className="hero" id="top" aria-labelledby="hero-title">
           <div className="section-inner">
             <div className="intro-card">
               <p className="intro-label">Full stack developer / Dallas, TX</p>
               <h1 id="hero-title">{profile.heading}</h1>
-              {profile.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <p>I’m a <strong>senior full stack developer</strong> in Dallas with 10+ years in software engineering. I specialize in <strong>frontend architecture</strong> and work across APIs, data pipelines, and production systems.</p>
             </div>
           </div>
         </section>
-        <Experience />
         <section id="work" aria-labelledby="work-title">
           <div className="page-section projects-intro">
             <div className="section-inner">
               <h2 id="work-title">Projects</h2>
-              <p className="hero-mission">{profile.mission}</p>
+              <p className="hero-mission">I’m here to invite people back into <em>the joy of creating.</em></p>
               <p className="hero-lead">Most days, that means…</p>
             </div>
           </div>
@@ -174,9 +170,12 @@ function App() {
         <SkillList />
         <section className="page-section page-section--about" id="about" aria-labelledby="about-title">
           <div className="section-inner">
-            <SectionLabel>Off the clock</SectionLabel>
+            <SectionLabel>About</SectionLabel>
             <h2 id="about-title">A little more about me</h2>
-            <div className="readable">{profile.about.map((line) => <p key={line}>{line}</p>)}</div>
+            <div className="readable">
+              <p>I’ve spent seven years at LTK leading cross-platform launches, modernizing frontend tooling, and improving how we run production. Away from work, I run D&amp;D campaigns, play music, and take the long way home with Lala.</p>
+              <p className="about-next"><a href="./about.html">More about me and my experience</a></p>
+            </div>
           </div>
         </section>
         <section className="page-section" id="lab-notes" aria-labelledby="lab-notes-title">
@@ -187,6 +186,54 @@ function App() {
             <p>Small field notes from the workbench: things I’m building, lessons I’m learning, and ideas I’m not ready to leave alone yet.</p>
           </div>
         </section>
+    </>
+  )
+}
+
+function About() {
+  return (
+    <>
+      <section className="hero" id="top" aria-labelledby="hero-title">
+        <div className="section-inner">
+          <div className="intro-card">
+            <p className="intro-label">Full stack developer / Dallas, TX</p>
+            <h1 id="hero-title">About me</h1>
+            <p>I’m Justin Greenlee. My work spans <strong>frontend architecture, APIs, and production systems.</strong> I like getting into how a system actually works and leaving it easier for the next engineer to understand.</p>
+          </div>
+        </div>
+      </section>
+      <Experience />
+      <section className="page-section page-section--about" aria-labelledby="craft-title">
+        <div className="section-inner">
+          <SectionLabel>How I work</SectionLabel>
+          <h2 id="craft-title">Making systems easier to work on</h2>
+          <div className="readable about-prose">
+            <p>I help shape engineering standards through <strong>design reviews and design system work.</strong> I also started a recurring operational review where we trace repeat errors, tune monitors, and standardize on-call reporting so fixes don’t get lost at handoff.</p>
+            <p>I build and share <strong>AI-assisted workflows for code review and technical discovery.</strong> They help us trace dependencies, spot risks earlier, and automate repetitive checks. Engineers still own architecture decisions and final reviews.</p>
+          </div>
+        </div>
+      </section>
+      <section className="page-section" aria-labelledby="off-clock-title">
+        <div className="section-inner">
+          <SectionLabel>Off the clock</SectionLabel>
+          <h2 id="off-clock-title">A beginner again</h2>
+          <div className="readable about-prose">
+            <p>After years of building software, I’m learning to be a beginner again: drawing, photography, and making things outside my usual tools. <a href="./index.html#scatterbrain-labs">Scatterbrain Labs</a> is where I want to share what happens between the first sketch and the finished thing.</p>
+            {profile.about.map((line) => <p key={line}>{line}</p>)}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function App({ isAbout }) {
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Sidebar isAbout={isAbout} />
+      <main id="main" tabIndex="-1">
+        {isAbout ? <About /> : <Home />}
         <section className="page-section page-section--contact" id="contact" aria-labelledby="contact-title">
           <div className="section-inner">
             <SectionLabel>Say hello</SectionLabel>
@@ -220,4 +267,5 @@ function App() {
   )
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+const root = document.getElementById('root')
+createRoot(root).render(<App isAbout={root.dataset.page === 'about'} />)
