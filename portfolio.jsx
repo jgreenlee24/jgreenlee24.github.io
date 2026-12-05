@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { Brain, Coffee, SkillMark, Trail } from './art.jsx'
-import { profile, projects, skills } from './content.js'
+import { experience, profile, projects, skills } from './content.js'
 import portrait from './justin-greenlee.webp'
 import landscapes from './create-landscapes-dfw.webp'
 import './style.css'
@@ -16,7 +16,8 @@ function Sidebar() {
           <span className="identity-role">{profile.role}</span>
         </a>
         <nav aria-label="Portfolio">
-          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#work">Projects</a>
           <a href="#about">About</a>
           <a href="#lab-notes">Lab Notes <span>Coming soon</span></a>
           <a href="#contact">Contact</a>
@@ -100,6 +101,29 @@ function Project({ project }) {
   )
 }
 
+function Experience() {
+  return (
+    <section className="page-section experience" id="experience" aria-labelledby="experience-title">
+      <div className="section-inner">
+        <SectionLabel>Engineering</SectionLabel>
+        <h2 id="experience-title">Experience</h2>
+        <ul className="experience-list">
+          {experience.map(({ company, period, focus, summary }) => (
+            <li key={company}>
+              <div className="experience-heading">
+                <h3>{company}</h3>
+                <span>{period}</span>
+              </div>
+              <p className="experience-focus">{focus}</p>
+              <p>{summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 function SkillList() {
   return (
     <section className="skills page-section" aria-labelledby="skills-title">
@@ -111,7 +135,7 @@ function SkillList() {
             <div className="skill-row" key={group}>
               <dt>{group}</dt>
               <dd>
-                <ul>{items.map((name) => <li key={name}><SkillMark name={name} /><span>{name}</span></li>)}</ul>
+                <ul>{items.map((name) => <li key={name}>{!['REST / OpenAPI', 'Jest', 'Datadog'].includes(name) && <SkillMark name={name} />}<span>{name}</span></li>)}</ul>
               </dd>
             </div>
           ))}
@@ -132,15 +156,19 @@ function App() {
             <div className="intro-card">
               <p className="intro-label">Full stack developer / Dallas, TX</p>
               <h1 id="hero-title">{profile.heading}</h1>
-              <p>{profile.intro}</p>
-              <p>{profile.studio}</p>
+              {profile.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
-            <p className="hero-mission">{profile.mission}</p>
-            <p className="hero-lead">Most days, that means…</p>
           </div>
         </section>
+        <Experience />
         <section id="work" aria-labelledby="work-title">
-          <h2 className="visually-hidden" id="work-title">Selected work</h2>
+          <div className="page-section projects-intro">
+            <div className="section-inner">
+              <h2 id="work-title">Projects</h2>
+              <p className="hero-mission">{profile.mission}</p>
+              <p className="hero-lead">Most days, that means…</p>
+            </div>
+          </div>
           {projects.map((project) => <Project key={project.id} project={project} />)}
         </section>
         <SkillList />
