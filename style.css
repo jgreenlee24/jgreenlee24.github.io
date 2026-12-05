@@ -596,3 +596,27 @@ h1, h2, h3 { text-wrap: balance; }
 .experience-list .experience-focus + p { margin-top: 0.28rem; }
 .projects-intro { border-top: 1px solid #e0d1b7; }
 .projects-intro .hero-mission { display: inline-block; width: fit-content; font-weight: 650; }
+
+/* Give the short introduction, project refrain, and editorial links distinct roles. */
+.sidebar nav a[aria-current="page"] { color: var(--white); text-decoration: underline; }
+.hero .intro-card p:not(.intro-label) { max-width: 57ch; line-height: 1.58; }
+.projects-intro .section-inner { display: grid; justify-items: start; }
+.projects-intro .hero-mission {
+  max-width: 34ch;
+  margin-top: 0.9rem;
+  font: 500 clamp(1.12rem, 2.15vw, 1.62rem)/1.35 var(--display);
+  text-wrap: pretty;
+}
+.projects-intro .hero-mission::after { content: none; }
+.projects-intro .hero-mission em {
+  text-decoration: underline #657436 0.1em;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+}
+.projects-intro .hero-lead {
+  margin-top: clamp(1.05rem, 2.45vw, 1.9rem);
+  color: var(--forest);
+  font: 600 clamp(2.1rem, 4.5vw, 3.65rem)/1.05 'Caveat', cursive;
+}
+.about-next, .page-section .about-prose p + p { margin-top: 0.9rem; }
+.about-next a { color: var(--leaf); font-weight: 700; }
