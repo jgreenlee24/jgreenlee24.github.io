@@ -4,6 +4,7 @@ import { Brain, Coffee, SkillMark, Trail } from './art.jsx'
 import { experience, profile, projects, skills } from './content.js'
 import portrait from './justin-greenlee.webp'
 import landscapes from './create-landscapes-dfw.webp'
+import resumePdf from './justin-greenlee-resume.pdf?url'
 import './style.css'
 
 function Sidebar({ isAbout }) {
@@ -200,6 +201,12 @@ function About() {
             <h1 id="hero-title">About me</h1>
             <p>I’m Justin Greenlee. I design and build <strong>web applications, APIs, and data integrations.</strong> My work includes technical design, cross-platform delivery, and production reliability.</p>
           </div>
+          <a className="resume-download" href={resumePdf} download="Justin-Greenlee-Resume.pdf">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+            </svg>
+            Download résumé (PDF)
+          </a>
         </div>
       </section>
       <Experience />
