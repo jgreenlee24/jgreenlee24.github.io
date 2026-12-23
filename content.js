@@ -3,8 +3,7 @@ export const profile = {
   role: 'Senior full stack developer in Dallas',
   heading: 'Hi, I’m Justin.',
   about: [
-    'I run two homebrew D&D campaigns. I like making places that feel real enough for my friends to get curious about, then finding out which little detail they latch onto. Sometimes it’s the thing I made up ten seconds ago.',
-    'I also play guitar and piano, and I spend a lot of time outside with Lala. She doubles back on hikes to make sure I’m keeping up. Usually I’m not.',
+    'I also run two homebrew D&D campaigns, play guitar and piano, and enjoy getting outdoors with Lala.',
   ],
   github: 'https://github.com/jgreenlee24',
   linkedin: 'https://www.linkedin.com/in/justin-greenlee-60306497/',
@@ -30,7 +29,7 @@ export const projects = [
     theme: 'pathlings',
     name: 'Pathlings',
     tagline: '…building a gentler way to plan the day.',
-    summary: 'An app I’m building to help you plan your day, reflect, and remember what else it could hold.',
+    summary: 'An app I’m building to help people reflect, prioritize, and plan around their energy and interests.',
     status: 'In development',
     details: [
       'I started designing Pathlings because I needed it myself. You check in with how you feel, what’s on your plate, and what you want more of. It helps you find a way through the day that fits, including things you care about but might not remember to put on a list.',
