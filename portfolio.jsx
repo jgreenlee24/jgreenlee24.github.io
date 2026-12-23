@@ -153,7 +153,7 @@ function Home() {
             <div className="intro-card">
               <p className="intro-label">Full stack developer / Dallas, TX</p>
               <h1 id="hero-title">{profile.heading}</h1>
-              <p>I’m a <strong>senior full stack developer</strong> in Dallas with 10+ years in software engineering. I specialize in <strong>frontend architecture</strong> and work across APIs, data pipelines, and production systems.</p>
+              <p>I’m a <strong>senior full stack developer</strong> in Dallas with 10+ years in software engineering. I specialize in <strong>frontend architecture</strong>, API development, and building and maintaining large-scale web applications.</p>
             </div>
           </div>
         </section>
@@ -173,7 +173,7 @@ function Home() {
             <SectionLabel>About</SectionLabel>
             <h2 id="about-title">A little more about me</h2>
             <div className="readable">
-              <p>I’ve spent seven years at LTK leading cross-platform launches, modernizing frontend tooling, and improving how we run production. Away from work, I run D&amp;D campaigns, play music, and take the long way home with Lala.</p>
+              <p>At LTK, I’ve led cross-platform feature launches, modernized frontend tooling, and established recurring operational reviews to improve monitoring, incident follow-up, and on-call practices. Outside work, I run two homebrew D&amp;D campaigns, play guitar and piano, and enjoy hiking with my dog, Lala.</p>
               <p className="about-next"><a href="./about.html">More about me and my experience</a></p>
             </div>
           </div>
@@ -198,7 +198,7 @@ function About() {
           <div className="intro-card">
             <p className="intro-label">Full stack developer / Dallas, TX</p>
             <h1 id="hero-title">About me</h1>
-            <p>I’m Justin Greenlee. My work spans <strong>frontend architecture, APIs, and production systems.</strong> I like getting into how a system actually works and leaving it easier for the next engineer to understand.</p>
+            <p>I’m Justin Greenlee. I design and build <strong>web applications, APIs, and data integrations.</strong> My work includes technical design, cross-platform delivery, and production reliability.</p>
           </div>
         </div>
       </section>
@@ -209,7 +209,7 @@ function About() {
           <h2 id="craft-title">Making systems easier to work on</h2>
           <div className="readable about-prose">
             <p>I help shape engineering standards through <strong>design reviews and design system work.</strong> I also started a recurring operational review where we trace repeat errors, tune monitors, and standardize on-call reporting so fixes don’t get lost at handoff.</p>
-            <p>I build and share <strong>AI-assisted workflows for code review and technical discovery.</strong> They help us trace dependencies, spot risks earlier, and automate repetitive checks. Engineers still own architecture decisions and final reviews.</p>
+            <p>I develop <strong>AI-assisted workflows</strong> for code review, dependency discovery, and repetitive engineering tasks. I use them to support, rather than replace, engineering judgment.</p>
           </div>
         </div>
       </section>
@@ -218,7 +218,7 @@ function About() {
           <SectionLabel>Off the clock</SectionLabel>
           <h2 id="off-clock-title">A beginner again</h2>
           <div className="readable about-prose">
-            <p>After years of building software, I’m learning to be a beginner again: drawing, photography, and making things outside my usual tools. <a href="./index.html#scatterbrain-labs">Scatterbrain Labs</a> is where I want to share what happens between the first sketch and the finished thing.</p>
+            <p>I’m learning drawing and photography alongside my work as a software engineer. <a href="./index.html#scatterbrain-labs">Scatterbrain Labs</a> is where I document those experiments and share what I learn.</p>
             {profile.about.map((line) => <p key={line}>{line}</p>)}
           </div>
         </div>
@@ -253,7 +253,7 @@ function App({ isAbout }) {
             </div>
             <div className="footer-signoff">
               <p className="footer-name">{profile.name}</p>
-              <p>Made in Dallas, one experiment at a time.</p>
+              <p>Dallas, Texas.</p>
               <nav className="footer-social" aria-label="Footer contact links">
                 <a href={profile.github} aria-label="GitHub"><ContactIcon kind="github" /></a>
                 <a href={profile.linkedin} aria-label="LinkedIn"><ContactIcon kind="linkedin" /></a>
