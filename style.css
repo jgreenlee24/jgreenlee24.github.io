@@ -620,3 +620,21 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .about-next, .page-section .about-prose p + p { margin-top: 0.9rem; }
 .about-next a { color: var(--leaf); font-weight: 700; }
+
+.resume-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  margin-top: 1.15rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.35rem;
+  background: var(--forest);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.resume-download:hover { background: var(--leaf); text-decoration: underline; }
+.resume-download:focus-visible { outline-color: var(--leaf); }
+.resume-download svg { flex: none; }
